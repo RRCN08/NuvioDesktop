@@ -1,5 +1,5 @@
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/DetailsDestinations.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/DetailsDestinations.kt
-index 52a9d57..b6b3856 100644
+index 52a9d576a391d89052577f394c7e4d58471d8002..b6b385670fe1eaeb63997a87d51b7f47fa7ade7f 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/DetailsDestinations.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/DetailsDestinations.kt
 @@ -90,11 +90,12 @@ internal fun DetailsDestination(
@@ -35,7 +35,7 @@ index 52a9d57..b6b3856 100644
          initialProfilePhoto = route.personPhoto,
          avatarTransitionKey = route.castAvatarTransitionKey,
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/controller/ControllerNavigationHost.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/controller/ControllerNavigationHost.kt
-index 146dcb9..273f24d 100644
+index 146dcb9d10a73270cd105c928242bfcbc63308a2..273f24d2437291dbf50463db807a6010f0351c4e 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/controller/ControllerNavigationHost.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/controller/ControllerNavigationHost.kt
 @@ -41,7 +41,7 @@ fun ControllerNavigationHost(
@@ -49,7 +49,7 @@ index 146dcb9..273f24d 100644
          null -> ""
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/AddonPersonService.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/AddonPersonService.kt
 new file mode 100644
-index 0000000..3eac252
+index 0000000000000000000000000000000000000000..3eac25257bc117dd77fc6e63ef0baf79404ad39b
 --- /dev/null
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/AddonPersonService.kt
 @@ -0,0 +1,111 @@
@@ -165,7 +165,7 @@ index 0000000..3eac252
 +        this[key]?.jsonPrimitive?.contentOrNull?.trim()?.takeIf(String::isNotBlank)
 +}
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/CastSharedTransition.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/CastSharedTransition.kt
-index ee0019a..188cb0d 100644
+index ee0019a4446afe801723cf79eaa5f6a086924972..188cb0d1761fa586e37cee531dbd828fe6cece8f 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/CastSharedTransition.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/CastSharedTransition.kt
 @@ -3,9 +3,14 @@ package com.nuvio.app.features.details
@@ -186,7 +186,7 @@ index ee0019a..188cb0d 100644
 +        "cast-avatar:$personKey"
      }
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/MetaDetailsModels.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/MetaDetailsModels.kt
-index 3214901..1de994e 100644
+index 3214901843fb93a00f6883bb77499f6f7b44e4a2..1de994ec888ae5b6aa81837e0fef70e2d534f7cf 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/MetaDetailsModels.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/MetaDetailsModels.kt
 @@ -76,7 +76,11 @@ data class MetaPerson(
@@ -203,7 +203,7 @@ index 3214901..1de994e 100644
  data class MetaCompany(
      val name: String,
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/MetaDetailsParser.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/MetaDetailsParser.kt
-index 1b3a5f3..ed869a6 100644
+index 1b3a5f36f83b8c8f5f869636d74fbf7bf679bfc6..ed869a637b3a73c5c79b10687bcf9e01160e4152 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/MetaDetailsParser.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/MetaDetailsParser.kt
 @@ -195,6 +195,7 @@ internal object MetaDetailsParser {
@@ -223,7 +223,7 @@ index 1b3a5f3..ed869a6 100644
                  }
              }
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/PersonDetailScreen.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/PersonDetailScreen.kt
-index 64d5037..6a1bafd 100644
+index 64d5037fab41bd0b4a6db8e02e371f127429f449..6a1bafdd48296339bbe31bbe61d5bea0d5b1600a 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/PersonDetailScreen.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/PersonDetailScreen.kt
 @@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
@@ -629,7 +629,7 @@ index 64d5037..6a1bafd 100644
      val scrollState = rememberScrollState()
  
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/components/DetailCastSection.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/components/DetailCastSection.kt
-index 7ad9340..496c568 100644
+index 7ad9340ff4eac345c496188369344cb30a5cdb79..496c5686866646268ca41045f806493bfea4642a 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/components/DetailCastSection.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/components/DetailCastSection.kt
 @@ -81,8 +81,8 @@ fun DetailCastSection(
@@ -653,7 +653,7 @@ index 7ad9340..496c568 100644
                          } else {
                              null
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/components/DetailPosterRailSection.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/components/DetailPosterRailSection.kt
-index 5502c3b..a1b8597 100644
+index 5502c3b7111da6c645d0cbd569e993a75a1e142c..a1b85976422d05ce58d5b2dc78b4274f548f5a60 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/components/DetailPosterRailSection.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/components/DetailPosterRailSection.kt
 @@ -79,7 +79,7 @@ fun DetailPosterRailSection(
@@ -666,7 +666,7 @@ index 5502c3b..a1b8597 100644
              if (localizedBackdrop.isLoading) {
                  SkeletonPoster(
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/navigation/Routes.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/navigation/Routes.kt
-index 4d53e5b..fef2a84 100644
+index 4d53e5b12e74afb3ae57e8d4cd0dfacfc36659b2..fef2a84a46d9d4c96ca937350c3d6ed1ed048466 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/navigation/Routes.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/navigation/Routes.kt
 @@ -55,6 +55,7 @@ data class PersonDetailRoute(
@@ -678,10 +678,10 @@ index 4d53e5b..fef2a84 100644
      override val title: String
          get() = personName
 diff --git a/composeApp/src/desktopMain/kotlin/com/nuvio/app/features/updater/AppUpdaterPlatform.desktop.kt b/composeApp/src/desktopMain/kotlin/com/nuvio/app/features/updater/AppUpdaterPlatform.desktop.kt
-index 97f47f5..d57f0b2 100644
+index abb3471f07195ab3368e8756e26be4d7e06ac221..e3956d86f478c02e7caea3e8771d2dfe645890bc 100644
 --- a/composeApp/src/desktopMain/kotlin/com/nuvio/app/features/updater/AppUpdaterPlatform.desktop.kt
 +++ b/composeApp/src/desktopMain/kotlin/com/nuvio/app/features/updater/AppUpdaterPlatform.desktop.kt
-@@ -53,7 +53,7 @@ actual object AppUpdaterPlatform {
+@@ -54,7 +54,7 @@ actual object AppUpdaterPlatform {
          get() = currentOs != DesktopUpdaterOs.UNKNOWN && linuxInstallMethod != LinuxInstallMethod.FLATPAK
  
      actual val releaseSource: AppUpdateReleaseSource = AppUpdateReleaseSource(
