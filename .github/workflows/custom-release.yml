@@ -93,11 +93,12 @@ jobs:
           git lfs pull --include="composeApp/src/desktopMain/native/macos/runtime/arm64/**" --exclude=""
           python3 scripts/check-macos-libmpv.py "composeApp/src/desktopMain/native/macos/runtime/arm64"
 
-      - name: Apply StashDB cast + updater patch
+      - name: Apply custom patches (StashDB cast + bigger thumbnails)
         working-directory: src
         run: |
           set -euo pipefail
           git apply ../ci-meta/custom/stashdb-cast.patch || git apply --3way ../ci-meta/custom/stashdb-cast.patch
+          git apply ../ci-meta/custom/bigger-thumbnails.patch || git apply --3way ../ci-meta/custom/bigger-thumbnails.patch
           git status -s
 
       - name: Set up Java

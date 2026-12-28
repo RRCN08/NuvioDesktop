@@ -1,0 +1,96 @@
+diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/core/ui/PosterGridSizing.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/core/ui/PosterGridSizing.kt
+index 8934073..b36fb7f 100644
+--- a/composeApp/src/commonMain/kotlin/com/nuvio/app/core/ui/PosterGridSizing.kt
++++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/core/ui/PosterGridSizing.kt
+@@ -31,10 +31,11 @@ internal fun posterGridColumnCountForCatalogWidth(
+     val availableWidthDp =
+         (screenWidth.value - PosterGridHorizontalPaddingDp * 2f).coerceAtLeast(0f)
+ 
++    val minColumns = if (basePosterWidthDp > 140) 2 else PosterGridMinimumColumns
+     return (
+         (availableWidthDp + PosterGridSpacingDp) /
+             (posterWidthDp + PosterGridSpacingDp)
+-        ).toInt().coerceAtLeast(PosterGridMinimumColumns)
++        ).toInt().coerceAtLeast(minColumns)
+ }
+ 
+ internal fun posterGridColumnCountForViewport(
+@@ -43,6 +44,13 @@ internal fun posterGridColumnCountForViewport(
+     basePosterWidthDp: Int,
+     useDesktopSizing: Boolean = isDesktop,
+ ): Int {
++    if (basePosterWidthDp > 140) {
++        return posterGridColumnCountForCatalogWidth(
++            screenWidth = screenWidth,
++            basePosterWidthDp = basePosterWidthDp,
++            useDesktopSizing = useDesktopSizing,
++        )
++    }
+     val widthBreakpointColumns = posterGridColumnCountForWidth(screenWidth)
+     val ultrawideProgress = ultrawideViewportProgress(
+         widthDp = screenWidth.value,
+diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/PersonDetailScreen.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/PersonDetailScreen.kt
+index 6a1bafd..d92a5de 100644
+--- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/PersonDetailScreen.kt
++++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/details/PersonDetailScreen.kt
+@@ -78,6 +78,7 @@ import com.nuvio.app.core.ui.NuvioDesktopVerticalScrollbar
+ import com.nuvio.app.core.ui.desktopPageHorizontalPaddingForWidth
+ import com.nuvio.app.core.ui.SkeletonPosterRow
+ import com.nuvio.app.core.ui.landscapePosterHeightForWidth
++import com.nuvio.app.core.ui.catalogPosterBaseWidthDp
+ import com.nuvio.app.core.ui.landscapePosterWidth
+ import com.nuvio.app.core.ui.rememberPosterCardStyleUiState
+ import com.nuvio.app.core.ui.skeleton
+@@ -544,6 +545,10 @@ private fun WidePersonDetailContent(
+         )
+ 
+         if (isAddonPerson) {
++            val posterCardStyle = rememberPosterCardStyleUiState()
++            val minCardWidth = landscapePosterWidth(
++                catalogPosterBaseWidthDp(posterCardStyle.widthDp),
++            ).coerceAtLeast(230.dp)
+             val gridState = rememberLazyGridState()
+             val shouldLoadMore by remember(hasMoreScenes, isLoadingMore, allCredits.size) {
+                 derivedStateOf {
+@@ -560,7 +565,7 @@ private fun WidePersonDetailContent(
+                     .fillMaxHeight(),
+             ) {
+                 LazyVerticalGrid(
+-                    columns = GridCells.Adaptive(minSize = 230.dp),
++                    columns = GridCells.Adaptive(minSize = minCardWidth),
+                     state = gridState,
+                     modifier = Modifier.fillMaxSize(),
+                     contentPadding = PaddingValues(start = 40.dp, end = 40.dp, top = 8.dp, bottom = 48.dp),
+diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PosterCustomizationSettingsPage.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PosterCustomizationSettingsPage.kt
+index ffab2b5..a7422da 100644
+--- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PosterCustomizationSettingsPage.kt
++++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PosterCustomizationSettingsPage.kt
+@@ -753,6 +753,9 @@ private fun PosterCardStyleControls(
+         PresetOption(stringResource(Res.string.settings_poster_width_balanced), 126),
+         PresetOption(stringResource(Res.string.settings_poster_width_comfort), 134),
+         PresetOption(stringResource(Res.string.settings_poster_width_large), 140),
++        PresetOption("XL", 165),
++        PresetOption("XXL", 195),
++        PresetOption("Huge", 230),
+     )
+     val radiusOptions = listOf(
+         PresetOption(stringResource(Res.string.settings_poster_radius_sharp), 0),
+@@ -870,13 +873,16 @@ private fun PosterCardLivePreview(
+     val targetHeightDp = (widthDp * 3) / 2
+     val previewFrameWidthDp = 140
+     val previewFrameHeightDp = 210
++    val previewScale = previewFrameWidthDp.toFloat() / 230f
++    val displayWidthDp = (widthDp * previewScale).coerceAtMost(previewFrameWidthDp.toFloat())
++    val displayHeightDp = (targetHeightDp * previewScale).coerceAtMost(previewFrameHeightDp.toFloat())
+     val animatedWidth = animateDpAsState(
+-        targetValue = widthDp.dp,
++        targetValue = displayWidthDp.dp,
+         animationSpec = tween(durationMillis = 280),
+         label = "posterPreviewWidth",
+     )
+     val animatedHeight = animateDpAsState(
+-        targetValue = targetHeightDp.dp,
++        targetValue = displayHeightDp.dp,
+         animationSpec = tween(durationMillis = 280),
+         label = "posterPreviewHeight",
+     )
